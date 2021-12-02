@@ -1,0 +1,12 @@
+const fs = require("fs");
+const path = require("path");
+
+export const getInputLines = (day: string): string[] => {
+  const file = path.join(__dirname, `./day_${day}/input.txt`);
+  const input = fs.readFileSync(file, "utf8");
+  if (input.startsWith("\0GITCRYPT\0")) {
+    throw new Error(`${file} is git-crypt encrypted; run \`git-crypt unlock\``);
+  }
+
+  return input.split("\n");
+};
