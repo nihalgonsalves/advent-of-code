@@ -1,5 +1,5 @@
-const fs = require("fs");
-const path = require("path");
+import fs from "fs";
+import path from "path";
 
 export const getInputLines = (day: string): string[] => {
   const file = path.join(__dirname, `./day_${day}/input.txt`);
@@ -8,5 +8,5 @@ export const getInputLines = (day: string): string[] => {
     throw new Error(`${file} is git-crypt encrypted; run \`git-crypt unlock\``);
   }
 
-  return input.split("\n");
+  return input.split("\n").filter((line) => line !== "");
 };
