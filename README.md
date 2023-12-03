@@ -33,5 +33,8 @@ git-crypt bootstrap:
 git-crypt export-key ~/git-crypt-aoc.key
 git-crypt unlock /path/to/git-crypt-aoc.key
 
+base64 -i ~/git-crypt-aoc.key | gh secret set GIT_CRYPT_KEY
+base64 -i ~/git-crypt-aoc.key | gh secret set GIT_CRYPT_KEY --app dependabot
+
 rm ~/git-crypt-aoc.key
 ```
