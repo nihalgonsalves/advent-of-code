@@ -11,7 +11,7 @@ const sample: string[] = [
   "Distance:  9  40  200",
 ];
 
-describe("day 00", () => {
+describe("day 06", () => {
   describe("part 1", () => {
     it("should return the correct sample value", () => {
       expect(run1(sample)).toBe(288);
