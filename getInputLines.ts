@@ -5,7 +5,7 @@ export const getInputLines = async (base: string): Promise<string[]> => {
   const input = await fs.promises.readFile(url, "utf8");
   if (input.startsWith("\0GITCRYPT\0")) {
     throw new Error(
-      `${url.pathname} is git-crypt encrypted; run \`git-crypt unlock\` (see README.md)`
+      `${url.pathname} is git-crypt encrypted; run \`git-crypt unlock\` (see README.md)`,
     );
   }
 

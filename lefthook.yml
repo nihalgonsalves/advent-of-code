@@ -1,0 +1,13 @@
+pre-commit:
+  parallel: true
+  commands:
+    prettier:
+      glob: "*.{js,ts,jsx,tsx,mjs,mts,cjs,cts,html,css,json,md,yml,yaml,sql}"
+      run: bun prettier --write {staged_files}
+      stage_fixed: true
+    git-crypt:
+      glob: "*/day_*/input.txt"
+      run: |
+        for f in {staged_files}; do
+          git cat-file -p ":$f" | head -c 10 | grep -aq GITCRYPT || { echo "$f would be committed unencrypted; run git-crypt unlock"; exit 1; }
+        done
