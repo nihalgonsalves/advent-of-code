@@ -1,7 +1,7 @@
-import fs from "fs";
+import fs from "node:fs";
 
 export const getInput = async (base: string) => {
-	const url = new URL(`./input.txt`, base);
+	const url = new URL("./input.txt", base);
 	const input = await fs.promises.readFile(url, "utf8");
 	if (input.startsWith("\0GITCRYPT\0")) {
 		throw new Error(
