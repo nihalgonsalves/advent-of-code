@@ -3,8 +3,11 @@ pre-commit:
   commands:
     biome:
       glob: "*.{ts,json}"
-      run: bun biome check --write {staged_files}
+      run: bun biome check --write {staged_files} && bun biome format --write {staged_files}
       stage_fixed: true
+    tsc:
+      glob: "*.ts"
+      run: bun typecheck
     git-crypt:
       glob: "*/day_*/input.txt"
       run: |
