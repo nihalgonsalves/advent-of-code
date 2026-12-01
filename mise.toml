@@ -1,0 +1,9 @@
+[settings]
+idiomatic_version_file_enable_tools = ["node", "pnpm"]
+
+[tools]
+fnox = "1"
+
+[tasks.aoc]
+description = "aoc helper CLI"
+run = "fnox exec -- node aoc.ts"

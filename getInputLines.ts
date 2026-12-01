@@ -11,6 +11,7 @@ export const getInput = async (base: string) => {
 	return input;
 };
 
-export const getInputLines = async (base: string): Promise<string[]> => {
-	return (await getInput(base)).split("\n").filter((line) => line !== "");
-};
+export const toLines = (text: string): string[] => text.split("\n").filter((line) => line !== "");
+
+export const getInputLines = async (base: string): Promise<string[]> =>
+	toLines(await getInput(base));

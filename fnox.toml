@@ -1,0 +1,6 @@
+[secrets]
+ADVENT_OF_CODE_SESSION = { provider = "keychain", value = "ADVENT_OF_CODE_SESSION", description = "adventofcode.com `session` cookie" }
+
+[providers.keychain]
+type = "keychain"
+service = "advent-of-code"

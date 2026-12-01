@@ -5,6 +5,8 @@
 		"erasableSyntaxOnly": false,
 		"noUncheckedIndexedAccess": false,
 		"noPropertyAccessFromIndexSignature": false,
-		"types": ["node"]
+		"types": ["node"],
+		"lib": ["ESNext"],
+		"allowImportingTsExtensions": true
 	}
 }

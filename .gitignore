@@ -1,2 +1,3 @@
 node_modules
 *.tsbuildinfo
+fnox.local.toml
