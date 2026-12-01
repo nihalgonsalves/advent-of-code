@@ -129,9 +129,9 @@ export const calcLoop = (grid: GridItem[][], startingGridItem: GridConnectorItem
 		)!;
 
 		seen.push(getAdjacentItems({ grid, gridItem: cursor })[enteredFrom] as GridConnectorItem);
-	} while (
-		!(seen.at(-1)!.row === startingGridItem.row && seen.at(-1)!.col === startingGridItem.col)
-	);
+	} while (!(
+		seen.at(-1)!.row === startingGridItem.row && seen.at(-1)!.col === startingGridItem.col
+	));
 
 	return seen;
 };
