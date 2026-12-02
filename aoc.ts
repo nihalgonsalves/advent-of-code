@@ -50,7 +50,8 @@ const resolveDate = (dayArg: string | undefined) => {
 	if (!Number.isInteger(year) || year < 2015) fail(`Invalid year: ${values.year}`);
 	const dd = String(day).padStart(2, "0");
 	const rel = `${year}/day_${dd}`;
-	return { year, day, dd, rel, dir: new URL(`${rel}/`, import.meta.url) };
+	const url = `${BASE_URL}/${year}/day/${day}`;
+	return { year, day, dd, rel, url, dir: new URL(`${rel}/`, import.meta.url) };
 };
 
 // http
@@ -190,12 +191,15 @@ switch (command) {
 		const d = resolveDate(rest[0]);
 		const [markdown] = await Promise.all([downloadPuzzle(d), downloadInput(d)]);
 		if (command === "new") await scaffold(d, markdown);
+		console.log(`\n${styleText("cyan", d.url)}`);
 		break;
 	}
 	case "submit": {
 		const [part, answer] = rest;
 		if ((part !== "1" && part !== "2") || !answer) fail(usage);
-		await submit(resolveDate(undefined), part, answer);
+		const d = resolveDate(undefined);
+		await submit(d, part, answer);
+		console.log(`\n${styleText("cyan", d.url)}`);
 		break;
 	}
 	default:
