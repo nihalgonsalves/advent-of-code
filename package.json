@@ -12,6 +12,7 @@
 	},
 	"dependencies": {
 		"@dagrejs/graphlib": "4.0.1",
+		"es-toolkit": "^1.53.2",
 		"fastpriorityqueue": "^0.8.0",
 		"ramda": "^0.32.0"
 	},
