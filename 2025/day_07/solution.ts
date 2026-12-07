@@ -48,7 +48,7 @@ type CoordKey = `${number},${number}`;
 type Node = Coord & { type: "start" | "end" | "splitter" };
 
 const buildGraph = (manifold: Cell[][], start: Coord) => {
-	const graph = new Graph({
+	const graph = new Graph<never, Node, never>({
 		directed: true,
 	});
 
@@ -68,7 +68,7 @@ const buildGraph = (manifold: Cell[][], start: Coord) => {
 				x: tachyon.x,
 				y: tachyon.y,
 				type: "end",
-			} satisfies Node);
+			});
 			graph.setEdge(coordKey(prevNode), coordKey(tachyon));
 			return;
 		}
@@ -82,7 +82,7 @@ const buildGraph = (manifold: Cell[][], start: Coord) => {
 				x: nextCell.x,
 				y: nextCell.y,
 				type: "splitter",
-			} satisfies Node);
+			});
 			graph.setEdge(coordKey(prevNode), coordKey(nextCell));
 
 			emit(nextCell, { y: nextCell.y, x: nextCell.x - 1 });
@@ -94,7 +94,7 @@ const buildGraph = (manifold: Cell[][], start: Coord) => {
 		x: start.x,
 		y: start.y,
 		type: "start",
-	} satisfies Node);
+	});
 	emit(start, start);
 
 	return graph;

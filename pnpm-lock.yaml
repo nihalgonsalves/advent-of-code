@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@dagrejs/graphlib':
-        specifier: 4.0.1
-        version: 4.0.1
+        specifier: 4.0.8
+        version: 4.0.8
       es-toolkit:
         specifier: ^1.53.2
         version: 1.53.2
@@ -234,8 +234,8 @@ importers:
 
 packages:
 
-  '@dagrejs/graphlib@4.0.1':
-    resolution: {integrity: sha512-IvcV6FduIIAmLwnH+yun+QtV36SC7mERqa86aClNqmMN09WhmPPYU8ckHrZBozErf+UvHPWOTJYaGYiIcs0DgA==}
+  '@dagrejs/graphlib@4.0.8':
+    resolution: {integrity: sha512-B3G85dH8UebW+r2leKKmYp+YwzJnjCqT1eqDq04BtAbRa5ULgCQuVfsqEQsw+s4dvC01QEw9PE2QX1g7KWDATQ==}
 
   '@jridgewell/resolve-uri@3.1.2':
     resolution: {integrity: sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==}
@@ -1171,7 +1171,7 @@ packages:
 
 snapshots:
 
-  '@dagrejs/graphlib@4.0.1': {}
+  '@dagrejs/graphlib@4.0.8': {}
 
   '@jridgewell/resolve-uri@3.1.2': {}
 
