@@ -3,7 +3,7 @@ pre-commit:
   commands:
     oxlint:
       glob: "*.{js,ts,jsx,tsx}"
-      run: node --run lint -- {staged_files}
+      run: node --run lint -- --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
     oxfmt:
       glob: "*.{js,ts,jsx,tsx,html,css,json,jsonc,yaml,md}"
